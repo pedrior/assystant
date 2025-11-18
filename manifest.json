@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Assystant - Integração Instant e Assyst",
+  "version": "1.0.0",
+  "description": "Integra o Instant ao Assyst para simplificar ligações telefônicas.",
+  "permissions": ["storage", "tabs"],
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "action": {
+    "default_popup": "popup/popup.html"
+  },
+  "host_permissions": [
+    "https://portaldeservicostjpb.lanlink.com.br/assystweb/*",
+    "https://lanlink.instant.com.br/main"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://portaldeservicostjpb.lanlink.com.br/assystweb/*"],
+      "js": ["content/assyst.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://lanlink.instant.com.br/main"],
+      "js": ["content/instant.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

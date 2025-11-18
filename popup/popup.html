@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Assystant - Integração Instant e Assyst</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Assystant</h1>
+      </header>
+
+      <main>
+        <section class="settings-section">
+          <h3>Discagem</h3>
+          <div class="input-group">
+            <label for="uraPrefix">Prefixo da URA</label>
+            <input
+              type="number"
+              id="uraPrefix"
+              maxlength="10"
+              placeholder="00000"
+            />
+          </div>
+
+          <div class="input-group two-col">
+            <div style="flex: 1; min-width: 0">
+              <label for="ddd083">Cód. DDD 83</label>
+              <input
+                type="number"
+                id="ddd083"
+                maxlength="10"
+                placeholder="00000"
+              />
+            </div>
+            <div style="flex: 1; min-width: 0">
+              <label for="dddOthers">Cód. Outros</label>
+              <input
+                type="number"
+                id="dddOthers"
+                maxlength="10"
+                placeholder="00000"
+              />
+            </div>
+          </div>
+
+          <h3 class="section-divider">Temporização URA</h3>
+          <div class="input-group">
+            <label for="uraDelay">Tempo de resposta</label>
+            <input
+              type="number"
+              id="uraDelaySec"
+              placeholder="00"
+              min="3"
+              max="6"
+              step="1"
+            />
+            <span class="input-hint">Tempo até a URA responder (3s a 6s).</span>
+          </div>
+          <div class="input-group">
+            <label for="dtmfSpeed">Velocidade de digitação</label>
+            <input
+              type="number"
+              id="dtmfSpeedMs"
+              placeholder="000"
+              min="300"
+              max="1000"
+              step="50"
+            />
+            <span class="input-hint"
+              >Tempo entre cada dígito DTMF (300ms a 1000ms).</span
+            >
+          </div>
+        </section>
+
+        <div class="save-container">
+          <button id="saveButton" class="save-btn">Salvar</button>
+        </div>
+      </main>
+
+      <footer>
+        <p class="version">v1.0.0 por Pedro Júnior</p>
+      </footer>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
